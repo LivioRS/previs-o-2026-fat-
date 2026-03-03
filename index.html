@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHX Instrumentos — Plano Estratégico R$ 1.200K</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#06080d;--s1:#0b0e16;--s2:#111520;--s3:#181d2c;--bd:#1f2538;
+  --t:#e2e6f0;--t2:#6a7192;--t3:#3d4460;
+  --perc:#eab308;--cord:#06b6d4;--acess:#8b5cf6;
+  --perc-bg:rgba(234,179,8,.08);--cord-bg:rgba(6,182,212,.08);--acess-bg:rgba(139,92,246,.08);
+  --red:#ef4444;--green:#10b981;--orange:#f97316;
+  --r:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--t);-webkit-font-smoothing:antialiased}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* === HEADER === */
+.hdr{padding:36px 44px 28px;background:linear-gradient(145deg,#0b0e16,#0d1020,#0b0e16);border-bottom:1px solid var(--bd)}
+.hdr-tag{display:inline-block;background:var(--perc-bg);color:var(--perc);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:16px;border:1px solid rgba(234,179,8,.15);margin-bottom:10px}
+.hdr h1{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1.15}
+.hdr h1 em{color:var(--perc);font-style:normal}
+.hdr .sub{color:var(--t2);font-size:13px;margin-top:4px}
+
+/* === NAV === */
+.nav{display:flex;gap:3px;padding:8px 44px;background:var(--s1);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:200;overflow-x:auto}
+.nav button{background:none;border:none;color:var(--t2);font-family:inherit;font-size:12px;font-weight:600;padding:9px 16px;border-radius:7px;cursor:pointer;white-space:nowrap;transition:.15s}
+.nav button:hover{color:var(--t);background:var(--s2)}
+.nav button.on{color:var(--perc);background:var(--perc-bg)}
+
+/* === LAYOUT === */
+.wrap{max-width:1480px;margin:0 auto;padding:28px 44px}
+.pg{display:none}.pg.on{display:block}
+.st{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.st .bar{width:4px;height:22px;border-radius:2px;flex-shrink:0}
+.st2{font-size:15px;font-weight:700;margin:20px 0 12px;color:var(--t)}
+
+/* === KPI === */
+.kr{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin-bottom:22px}
+.k{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden}
+.k::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.k.kp::before{background:var(--perc)}.k.kc::before{background:var(--cord)}.k.ka::before{background:var(--acess)}.k.kr2::before{background:var(--red)}.k.kg::before{background:var(--green)}.k.ko::before{background:var(--orange)}
+.kl{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.kv{font-size:22px;font-weight:800;letter-spacing:-.8px}
+.ks{font-size:10px;color:var(--t2);margin-top:2px}
+
+/* === CHARTS === */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.cb{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:20px}
+.cb.full{grid-column:1/-1}
+.ct{font-size:12px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.dt{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+/* === GAP METER === */
+.gm{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:24px;margin-bottom:22px}
+.gm-bar{height:32px;background:var(--s2);border-radius:8px;overflow:hidden;position:relative;margin:12px 0 8px}
+.gm-fill{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-size:12px;font-weight:700;transition:width 1.2s ease}
+.gm-row{display:flex;justify-content:space-between;font-size:12px;color:var(--t2)}
+
+/* === ALAVANCAS (clickable cards) === */
+.alav{display:flex;flex-direction:column;gap:12px;margin:22px 0}
+.alav-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:22px 26px;display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.alav-card:hover{border-color:rgba(234,179,8,.3);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.alav-card::after{content:'→';position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--t3);transition:.2s}
+.alav-card:hover::after{color:var(--perc);right:20px}
+.alav-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.alav-body h4{font-size:15px;font-weight:700;margin-bottom:3px}
+.alav-body p{font-size:12px;color:var(--t2);line-height:1.5}
+.alav-val{text-align:right;padding-right:28px}
+.alav-val .big{font-size:22px;font-weight:800}
+.alav-val .sm{font-size:10px;color:var(--t2)}
+
+/* === TABLES === */
+.tw{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;margin-bottom:18px}
+.twh{padding:12px 18px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center}
+.twh h3{font-size:13px;font-weight:700}.twh .cnt{font-size:10px;color:var(--t2);background:var(--s2);padding:3px 10px;border-radius:12px}
+.stb{max-height:440px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:8px 12px;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--t2);background:var(--s2);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:2}
+td{padding:7px 12px;border-bottom:1px solid rgba(31,37,56,.5)}
+tr:hover td{background:rgba(234,179,8,.015)}
+.rt{text-align:right}
+
+/* === BADGES === */
+.bg{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600}
+.bg-p{background:var(--perc-bg);color:var(--perc)}
+.bg-c{background:var(--cord-bg);color:var(--cord)}
+.bg-a{background:var(--acess-bg);color:var(--acess)}
+.bg-r{background:rgba(239,68,68,.1);color:var(--red)}
+.bg-o{background:rgba(249,115,22,.1);color:var(--orange)}
+.bg-g{background:rgba(16,185,129,.1);color:var(--green)}
+
+/* === INSIGHTS === */
+.ins{background:var(--s1);padding:16px 20px;margin-bottom:12px;border-radius:0 var(--r) var(--r) 0;border-left:3px solid var(--perc)}
+.ins.ic{border-left-color:var(--cord)}.ins.ia{border-left-color:var(--acess)}.ins.ir{border-left-color:var(--red)}.ins.ig{border-left-color:var(--green)}
+.ins h4{font-size:12px;font-weight:700;margin-bottom:4px}
+.ins p{font-size:12px;color:var(--t2);line-height:1.6}
+.ins strong{color:var(--t)}
+
+/* === BACK BUTTON === */
+.back{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--bd);color:var(--t2);font-family:inherit;font-size:12px;font-weight:600;padding:8px 16px;border-radius:8px;cursor:pointer;margin-bottom:16px;transition:.15s}
+.back:hover{color:var(--perc);border-color:rgba(234,179,8,.3)}
+
+/* === SEARCH === */
+.srch{background:var(--s2);border:1px solid var(--bd);border-radius:6px;padding:7px 12px;color:var(--t);font-family:inherit;font-size:12px;width:190px;outline:none}
+.srch:focus{border-color:var(--perc)}
+
+/* === LEGEND BOX === */
+.legend{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t2)}
+.legend-dot{width:10px;height:10px;border-radius:3px}
+
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.k,.cb,.tw,.alav-card,.ins{animation:up .3s ease both}
+@media(max-width:1024px){.cg{grid-template-columns:1fr}.wrap{padding:16px}.hdr{padding:20px}.nav{padding:6px 16px}.alav-card{grid-template-columns:42px 1fr;gap:12px}.alav-val{display:none}}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:2px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-tag">Plano Estratégico · Base 2024–2026 · Dep. 1.101 + 1.108</div>
+  <h1>Meta: <em>R$ 1.200.000</em>/mês</h1>
+  <div class="sub">Análise de 26 meses de vendas · 37.270 registros · 1.327 clientes · 812 produtos</div>
+</div>
+
+<div class="nav" id="mainNav">
+  <button class="on" onclick="go('home')">📊 Visão Geral</button>
+</div>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const D = {"resumo": {"periodo": "Jan/2024 a Fev/2026", "fat_total": 26935505.0, "registros": 37270, "clientes": 1327, "produtos": 812, "media_geral": 1035980.96, "media_ult6": 828664.27, "meta": 1200000, "gap": 371335.73, "gap_pct": 44.8, "meses_acima": 5, "melhor_mes": "2025-07", "melhor_val": 1408896.46, "perc_total": 13604963.09, "cord_total": 9676612.17, "acess_total": 3651929.74, "perc_ult6": 492285.97, "cord_ult6": 248317.88, "acess_ult6": 87774.71}, "mensal": [{"mes": "2024-01", "fat": 927664.5, "qty": 13195, "nfs": 221, "cli": 148}, {"mes": "2024-02", "fat": 956923.31, "qty": 10627, "nfs": 226, "cli": 174}, {"mes": "2024-03", "fat": 1030730.19, "qty": 9972, "nfs": 205, "cli": 152}, {"mes": "2024-04", "fat": 1240916.34, "qty": 9832, "nfs": 232, "cli": 167}, {"mes": "2024-05", "fat": 1170566.04, "qty": 20446, "nfs": 226, "cli": 191}, {"mes": "2024-06", "fat": 985549.08, "qty": 10484, "nfs": 223, "cli": 170}, {"mes": "2024-07", "fat": 1270263.77, "qty": 10714, "nfs": 229, "cli": 176}, {"mes": "2024-08", "fat": 1065413.19, "qty": 11219, "nfs": 209, "cli": 165}, {"mes": "2024-09", "fat": 1257821.6, "qty": 9444, "nfs": 240, "cli": 192}, {"mes": "2024-10", "fat": 1064568.56, "qty": 12035, "nfs": 202, "cli": 156}, {"mes": "2024-11", "fat": 670379.54, "qty": 9411, "nfs": 132, "cli": 108}, {"mes": "2024-12", "fat": 1078994.39, "qty": 5939, "nfs": 121, "cli": 91}, {"mes": "2025-01", "fat": 1044410.65, "qty": 7592, "nfs": 150, "cli": 121}, {"mes": "2025-02", "fat": 930192.35, "qty": 8467, "nfs": 166, "cli": 133}, {"mes": "2025-03", "fat": 1136631.5, "qty": 10452, "nfs": 171, "cli": 143}, {"mes": "2025-04", "fat": 1024973.76, "qty": 11618, "nfs": 147, "cli": 128}, {"mes": "2025-05", "fat": 929430.71, "qty": 8239, "nfs": 142, "cli": 122}, {"mes": "2025-06", "fat": 1338649.77, "qty": 11138, "nfs": 179, "cli": 140}, {"mes": "2025-07", "fat": 1408896.46, "qty": 11161, "nfs": 174, "cli": 144}, {"mes": "2025-08", "fat": 1139999.77, "qty": 10064, "nfs": 167, "cli": 133}, {"mes": "2025-09", "fat": 871717.77, "qty": 11282, "nfs": 135, "cli": 112}, {"mes": "2025-10", "fat": 990309.38, "qty": 10087, "nfs": 174, "cli": 131}, {"mes": "2025-11", "fat": 797660.43, "qty": 8596, "nfs": 135, "cli": 107}, {"mes": "2025-12", "fat": 749993.24, "qty": 6812, "nfs": 94, "cli": 76}, {"mes": "2026-01", "fat": 901794.62, "qty": 19689, "nfs": 138, "cli": 108}, {"mes": "2026-02", "fat": 951054.08, "qty": 8877, "nfs": 104, "cli": 84}], "cat_mensal": {"2024-01": {"Acessórios": 173028.13, "Cordas": 288764.7, "Percussões": 465871.67}, "2024-02": {"Acessórios": 165066.58, "Cordas": 383554.28, "Percussões": 408302.45}, "2024-03": {"Acessórios": 141755.6, "Cordas": 511324.04, "Percussões": 377650.55}, "2024-04": {"Acessórios": 258218.35, "Cordas": 582927.12, "Percussões": 399770.87}, "2024-05": {"Acessórios": 252895.12, "Cordas": 625134.99, "Percussões": 292535.93}, "2024-06": {"Acessórios": 150513.46, "Cordas": 423633.35, "Percussões": 411402.27}, "2024-07": {"Acessórios": 127745.96, "Cordas": 542302.71, "Percussões": 600215.1}, "2024-08": {"Acessórios": 174525.14, "Cordas": 281599.19, "Percussões": 609288.86}, "2024-09": {"Acessórios": 263043.19, "Cordas": 583364.73, "Percussões": 411413.68}, "2024-10": {"Acessórios": 146877.23, "Cordas": 341639.42, "Percussões": 576051.91}, "2024-11": {"Acessórios": 86664.71, "Cordas": 197024.91, "Percussões": 386689.92}, "2024-12": {"Acessórios": 91938.17, "Cordas": 577344.36, "Percussões": 409711.86}, "2025-01": {"Acessórios": 51498.77, "Cordas": 376735.28, "Percussões": 616176.6}, "2025-02": {"Acessórios": 115549.63, "Cordas": 335061.78, "Percussões": 479580.94}, "2025-03": {"Acessórios": 147278.02, "Cordas": 526469.84, "Percussões": 462883.64}, "2025-04": {"Acessórios": 162973.36, "Cordas": 143187.92, "Percussões": 718812.48}, "2025-05": {"Acessórios": 90698.99, "Cordas": 282940.94, "Percussões": 555790.78}, "2025-06": {"Acessórios": 202496.06, "Cordas": 406417.78, "Percussões": 729735.93}, "2025-07": {"Acessórios": 166766.21, "Cordas": 368193.01, "Percussões": 873937.24}, "2025-08": {"Acessórios": 98218.26, "Cordas": 260603.26, "Percussões": 781178.25}, "2025-09": {"Acessórios": 153807.63, "Cordas": 125795.24, "Matéria-Prima": 2000.0, "Percussões": 590114.9}, "2025-10": {"Acessórios": 92071.48, "Cordas": 245952.64, "Percussões": 652285.26}, "2025-11": {"Acessórios": 47529.46, "Cordas": 243130.76, "Percussões": 507000.21}, "2025-12": {"Acessórios": 26686.46, "Cordas": 324985.99, "Percussões": 398320.79}, "2026-01": {"Acessórios": 98780.3, "Cordas": 238959.38, "Percussões": 564054.94}, "2026-02": {"Acessórios": 165303.47, "Cordas": 459564.55, "Percussões": 326186.06}}, "sazon": [{"m": 1, "avg": 957956.59}, {"m": 2, "avg": 946056.58}, {"m": 3, "avg": 1083680.84}, {"m": 4, "avg": 1132945.05}, {"m": 5, "avg": 1049998.38}, {"m": 6, "avg": 1162099.42}, {"m": 7, "avg": 1339580.12}, {"m": 8, "avg": 1102706.48}, {"m": 9, "avg": 1064769.68}, {"m": 10, "avg": 1027438.97}, {"m": 11, "avg": 734019.98}, {"m": 12, "avg": 914493.82}], "op1": {"total": 46024.63, "items": [{"c": "PLN-106", "d": "PELE 12 POL P3 SUPER GROSSA LEITOSA SAMBA MUSIC", "cat": "Acessórios", "v": 7791.71, "q": 857.1, "cli": 1}, {"c": "LP-5 BK", "d": "GUITARRA PHX LP STUDIO FLAMEMAPLE PRETA SOLIDO", "cat": "Cordas", "v": 4221.02, "q": 3.7, "cli": 8}, {"c": "ST-1 ALV CH", "d": "GUITARRA PHX STRATO S PREMIUM CREME", "cat": "Cordas", "v": 3075.76, "q": 4.7, "cli": 17}, {"c": "LP-5 3TS", "d": "GUITARRA PHX LP STUDIO FLAMEMAPLE SUNBURST", "cat": "Cordas", "v": 3047.15, "q": 2.4, "cli": 9}, {"c": "TL-1 ALV SB", "d": "GUITARRA PHX TELECASTER SPECIAL SUNBURST", "cat": "Cordas", "v": 2811.37, "q": 4.1, "cli": 7}, {"c": "IST1-MRD", "d": "GUITARRA PHX STRATO JUNIOR 3/4 VERMELHA", "cat": "Cordas", "v": 2465.2, "q": 4.4, "cli": 12}, {"c": "TL-1 ALV BK", "d": "GUITARRA PHX TELECASTER SPECIAL PRETA", "cat": "Cordas", "v": 2212.43, "q": 3.3, "cli": 7}, {"c": "G4-1", "d": "RECO-RECO DE MADEIRA 20 CM INFANTIL PHX MINI", "cat": "Acessórios", "v": 1790.8, "q": 90.4, "cli": 22}, {"c": "CAP STR", "d": "CAPTADOR P/ GUITARRA STRATO 3 SINGLE", "cat": "Acessórios", "v": 1653.67, "q": 57.4, "cli": 4}, {"c": "FT-18", "d": "AFINADOR PHX CROMATICO CLIP", "cat": "Acessórios", "v": 1588.28, "q": 84.3, "cli": 39}, {"c": 91, "d": "BAQUETA POLIPROPILENO  PRETA PHX P/ TAMBORIM (PACOTE COM 10 UNIDADES)", "cat": "Acessórios", "v": 1181.87, "q": 34.7, "cli": 31}, {"c": "SE3X-010", "d": "ENCORDOAMENTO MUSTANG GUITARRA HIGH-CARBON 010", "cat": "Acessórios", "v": 1033.81, "q": 70.0, "cli": 36}, {"c": "BIB-14 YS", "d": "BATERIA YELLOW SUBMARINE 3 PCS 14 - AMARELA", "cat": "Acessórios", "v": 1025.43, "q": 1.4, "cli": 4}, {"c": 61, "d": "PALHETA PHX FINA SHELL (PCT C/ 100 UNID)", "cat": "Acessórios", "v": 1008.57, "q": 27.4, "cli": 26}, {"c": "IST-H MRD", "d": "GUITARRA PHX STRATO INFANTIL 1/2 VERMELHA METALICA", "cat": "Cordas", "v": 904.0, "q": 1.9, "cli": 8}, {"c": "SE2X-009", "d": "ENCORDOAMENTO MUSTANG GUITARRA HIGH-CARBON 009", "cat": "Acessórios", "v": 822.68, "q": 98.6, "cli": 11}, {"c": "PX-36 NA", "d": "VIOLAO TRAVELLER ACO ELETRACUSTICO 36 NATURAL", "cat": "Cordas", "v": 808.79, "q": 1.7, "cli": 3}, {"c": "KQ-37 BK", "d": "ESCALETA 37 TECLAS C/CASE PRETO", "cat": "Acessórios", "v": 770.55, "q": 6.6, "cli": 15}, {"c": "TL-1 ALV CH", "d": "GUITARRA PHX TELECASTER SPECIAL CREME", "cat": "Cordas", "v": 753.17, "q": 1.1, "cli": 5}, {"c": "BIP-14 BK", "d": "BATERIA PHX INFANTIL 3 PCS 14 PRETO", "cat": "Acessórios", "v": 745.73, "q": 1.4, "cli": 2}, {"c": "QE25-009", "d": "ENCORDOAMENTO MUSTANG GUITARRA NICKEL ALLOY 009", "cat": "Acessórios", "v": 708.08, "q": 94.4, "cli": 11}, {"c": "SE4X-011", "d": "ENCORDOAMENTO MUSTANG GUITARRA HIGH-CARBON 011", "cat": "Acessórios", "v": 537.08, "q": 35.1, "cli": 24}, {"c": "JB DBL", "d": "BAIXO PHX JAZZ BASS 4C AZUL ESCURO (DARK BLUE)", "cat": "Cordas", "v": 352.06, "q": 0.4, "cli": 3}, {"c": "CTF", "d": "COPO TÉRMICO FENDER 591 ML", "cat": "Acessórios", "v": 315.08, "q": 5.3, "cli": 9}, {"c": "CXF-RD 04", "d": "CAMISA FLANELADA XADREZ FENDER RD - GG", "cat": "Acessórios", "v": 291.1, "q": 2.1, "cli": 9}, {"c": "DH-24B", "d": "PELE MUSIC POLYESTER GROSSO PRETO 24", "cat": "Acessórios", "v": 289.44, "q": 17.1, "cli": 11}, {"c": "AUT-1", "d": "AUTOMATICO  (CAIXA, MALACACHETA E TAROL)", "cat": "Matéria-Prima", "v": 285.71, "q": 5.7, "cli": 1}, {"c": "PX-36 BKS", "d": "VIOLAO TRAVELLER ACO ELETRACUSTICO 36 PRETO FOSCO", "cat": "Cordas", "v": 262.85, "q": 0.6, "cli": 2}, {"c": "M20", "d": "MARACAS DE PLÁSTICO INFANTUIL PHX MINI (PAR)", "cat": "Acessórios", "v": 259.47, "q": 15.3, "cli": 8}, {"c": "PBS BK", "d": "BAIXO PHX PRECISION 4 CORDAS PRETO", "cat": "Cordas", "v": 235.6, "q": 0.3, "cli": 2}, {"c": "BS-4 CE", "d": "BAIXO PHX IV ATIVO CEDRO", "cat": "Cordas", "v": 233.91, "q": 0.1, "cli": 1}, {"c": 67, "d": "ESCUDO P/ VIOLAO GOTA LISO PRETO J.WHITE", "cat": "Acessórios", "v": 220.52, "q": 47.0, "cli": 5}, {"c": "CFT-BK 03", "d": "CAMISA FENDER TRUCK BK - G", "cat": "Acessórios", "v": 217.08, "q": 1.4, "cli": 4}, {"c": "DH-13T", "d": "PELE MUSIC TRANSPARENTE GROSSA 13", "cat": "Acessórios", "v": 214.25, "q": 49.1, "cli": 11}, {"c": "M01", "d": "GANZÁ OVINHO 5,5 CM DE PLÁSTICO INFANTIL PHX MINI (PAR)", "cat": "Acessórios", "v": 200.8, "q": 33.4, "cli": 20}]}, "op2": {"total": 314569.12, "items": [{"c": "85A", "d": "AFUCHE SEM CAPA", "cat": "Percussões", "v": 20655.78, "q": 485.1, "e": 907, "m": 1.9, "cli": 72, "ve": 38617.07}, {"c": "AH-C300 NA", "d": "VIOLAO CAMERATA ANATOMICO CLASSICO 300 NYLON ELET.NATURAL", "cat": "Cordas", "v": 18815.37, "q": 13.1, "e": 11, "m": 0.8, "cli": 8, "ve": 15747.65}, {"c": "AH-106BKM-40", "d": "VIOLAO J.WHITE ANATOMICO WESTERN CUT.ELET.PRETO FOSCO BB", "cat": "Cordas", "v": 18570.18, "q": 16.4, "e": 11, "m": 0.7, "cli": 4, "ve": 12433.95}, {"c": "953MA", "d": "TIMBA MADEIRA VERNIZ 50X11 ARO PRETO", "cat": "Percussões", "v": 14273.11, "q": 112.6, "e": 140, "m": 1.2, "cli": 54, "ve": 17750.83}, {"c": "BS-5 G", "d": "BAIXO PHX TOP V ATIVO SAPELE", "cat": "Cordas", "v": 11725.26, "q": 8.7, "e": 5, "m": 0.6, "cli": 3, "ve": 6727.61}, {"c": "AH-106NS-40", "d": "VIOLAO J.WHITE ANATOMICO WESTERN SATIN CUT.ELET.NAT FOSCO", "cat": "Cordas", "v": 11432.35, "q": 9.4, "e": 50, "m": 5.3, "cli": 16, "ve": 60626.09}, {"c": "AH-GC100 NS", "d": "VIOLAO J.WHITE ANATOMICO WESTERN100 CUT.ELET.NA FOSCO", "cat": "Cordas", "v": 9979.71, "q": 8.3, "e": 74, "m": 8.9, "cli": 16, "ve": 89129.17}, {"c": "AC-1 RD", "d": "GUITARRA PHX SEMI-ACUSTICA VERMELHA", "cat": "Cordas", "v": 9758.91, "q": 7.1, "e": 8, "m": 1.1, "cli": 1, "ve": 10929.98}, {"c": "LCS-101 NA S/C", "d": "VIOLAO CAMERATA CONCERTISTA II CEDRO ABAULADO", "cat": "Cordas", "v": 8518.44, "q": 7.0, "e": 56, "m": 8.0, "cli": 13, "ve": 68147.5}, {"c": "AH-106NS-41", "d": "VIOLAO J.WHITE ANATOMICO FOLK SATIN CUT.ELET.NAT FOSCO", "cat": "Cordas", "v": 8494.77, "q": 7.0, "e": 40, "m": 5.7, "cli": 11, "ve": 48541.53}, {"c": "AC-1 BK", "d": "GUITARRA PHX SEMI-ACUSTICA PRETA", "cat": "Cordas", "v": 7745.83, "q": 6.0, "e": 26, "m": 4.3, "cli": 8, "ve": 33565.28}, {"c": "AH-106BKM-41", "d": "VIOLAO J.WHITE ANATOMICO FOLK CUT.ELET.PRETO FOSCO", "cat": "Cordas", "v": 7229.46, "q": 6.1, "e": 48, "m": 7.8, "cli": 5, "ve": 56490.7}, {"c": "IPB-3TS", "d": "BAIXO PHX PRECISION JUNIOR SUNBURST", "cat": "Cordas", "v": 7121.67, "q": 9.3, "e": 6, "m": 0.6, "cli": 4, "ve": 4601.69}, {"c": "LCS-05 NA", "d": "VIOLAO CAMERATA CLASSICO ESTUDANTE NATURAL", "cat": "Cordas", "v": 6775.58, "q": 8.1, "e": 50, "m": 6.1, "cli": 16, "ve": 41604.45}, {"c": "LCS-500 NA S/C", "d": "VIOLAO CAMERATA CONCERTISTA I SPRUCE", "cat": "Cordas", "v": 6741.22, "q": 5.1, "e": 65, "m": 12.6, "cli": 18, "ve": 85201.57}, {"c": "PD10LE TNT", "d": "PANDEIRO MAD. PVC TITANIUM 7 AF.C/ PELE LEITOSA 10", "cat": "Percussões", "v": 6711.74, "q": 102.3, "e": 107, "m": 1.0, "cli": 52, "ve": 7021.08}, {"c": "LCS-100 NA S/C", "d": "VIOLAO CAMERATA CONCERTISTA II SPRUCE ABAULADO", "cat": "Cordas", "v": 6539.79, "q": 5.0, "e": 78, "m": 15.6, "cli": 18, "ve": 102020.77}, {"c": "955MA", "d": "TIMBA MADEIRA VERNIZ 90X14 ARO PRETO", "cat": "Percussões", "v": 6493.96, "q": 31.9, "e": 23, "m": 0.7, "cli": 29, "ve": 4688.46}, {"c": "954MA", "d": "TIMBA MADEIRA VERNIZ 70X13 ARO PRETO", "cat": "Percussões", "v": 6420.67, "q": 33.7, "e": 83, "m": 2.5, "cli": 26, "ve": 15806.82}, {"c": "952MA", "d": "TIMBA MADEIRA VERNIZ 35X10 ARO PRETO", "cat": "Percussões", "v": 4996.05, "q": 48.6, "e": 27, "m": 0.6, "cli": 45, "ve": 2777.22}, {"c": "438ALS", "d": "TAROL ALUMINIO LISO 10X14 6 AFINACOES", "cat": "Percussões", "v": 4374.17, "q": 23.0, "e": 35, "m": 1.5, "cli": 30, "ve": 6656.35}, {"c": "IST1-BK", "d": "GUITARRA PHX STRATO JUNIOR 3/4 PRETA", "cat": "Cordas", "v": 4274.0, "q": 7.4, "e": 12, "m": 1.6, "cli": 22, "ve": 6904.15}, {"c": "IST1-3TS", "d": "GUITARRA PHX STRATO JUNIOR 3/4 SUNBURST", "cat": "Cordas", "v": 4049.67, "q": 7.1, "e": 32, "m": 4.5, "cli": 22, "ve": 18142.52}, {"c": "TZ15-1", "d": "KIT DE MUSICALIZAÇÃO INFANTIL - 15 INSTRUMENTOS", "cat": "Acessórios", "v": 3910.24, "q": 18.4, "e": 369, "m": 20.0, "cli": 11, "ve": 78295.65}, {"c": "213 NP", "d": "TIMBA MADEIRA 70X13 VERNIZ NAPA", "cat": "Percussões", "v": 3767.37, "q": 20.7, "e": 87, "m": 4.2, "cli": 31, "ve": 15822.97}, {"c": "PD10LE BKW", "d": "PANDEIRO MAD. PVC PRETO WOOD 7 AF.C/ PELE LEITOSA 10", "cat": "Percussões", "v": 3751.66, "q": 52.9, "e": 47, "m": 0.9, "cli": 56, "ve": 3335.93}, {"c": "AH-599 NA", "d": "VIOLAO J.WHITE ANATOMICO MINI JUMBO NATURAL", "cat": "Cordas", "v": 3649.22, "q": 2.7, "e": 56, "m": 20.6, "cli": 11, "ve": 75289.2}, {"c": "IST-H BK", "d": "GUITARRA PHX STRATO INFANTIL 1/2 PRETA", "cat": "Cordas", "v": 3359.21, "q": 6.9, "e": 3, "m": 0.4, "cli": 18, "ve": 1469.66}, {"c": "81ABS-WH", "d": "TAMBORIM 06 ABS BRANCO PELE LEITOSA S/ CAPA", "cat": "Percussões", "v": 3125.97, "q": 119.3, "e": 169, "m": 1.4, "cli": 56, "ve": 4428.78}, {"c": "DSB514-BL", "d": "BATERIA 5 PEÇAS THE BEATLES YELLOW SUBMARINE", "cat": "Acessórios", "v": 3003.78, "q": 2.1, "e": 24, "m": 11.2, "cli": 5, "ve": 33642.35}, {"c": "IST-H 3TS", "d": "GUITARRA PHX STRATO INFANTIL 1/2 SUNBURST", "cat": "Cordas", "v": 2853.61, "q": 5.9, "e": 13, "m": 2.2, "cli": 17, "ve": 6333.63}, {"c": "921MA BLS", "d": "REBOLO SAMBA MUSIC MADEIRA 50X12 PVC AZUL CELESTE SPARKLE", "cat": "Percussões", "v": 2786.91, "q": 14.0, "e": 11, "m": 0.8, "cli": 28, "ve": 2189.71}, {"c": "BIP-14 BL", "d": "BATERIA PHX INFANTIL 3 PCS 14 AZUL", "cat": "Acessórios", "v": 2711.27, "q": 4.3, "e": 21, "m": 4.9, "cli": 20, "ve": 13285.22}, {"c": "BS-4 S GN", "d": "BAIXO PHX MODERNA IV PASSIVO NATURAL", "cat": "Cordas", "v": 2519.71, "q": 2.9, "e": 19, "m": 6.6, "cli": 7, "ve": 16756.04}, {"c": "81ABS-BL", "d": "TAMBORIM 06 ABS AZUL PELE LEITOSA S/ CAPA", "cat": "Percussões", "v": 2315.85, "q": 87.6, "e": 168, "m": 1.9, "cli": 59, "ve": 4442.81}, {"c": "PD10LE BRW", "d": "PANDEIRO MAD. PVC BRANCO WOOD 7 AF.C/ PELE LEITOSA 10", "cat": "Percussões", "v": 2305.24, "q": 28.6, "e": 39, "m": 1.4, "cli": 42, "ve": 3146.65}, {"c": "TG8-2", "d": "METALOFONE COLORIDO 8 NOTAS INFANTIL", "cat": "Acessórios", "v": 2259.81, "q": 55.9, "e": 706, "m": 12.6, "cli": 46, "ve": 28562.58}, {"c": "IPB-MRD", "d": "BAIXO PHX PRECISION JUNIOR VERMELHO", "cat": "Cordas", "v": 2223.37, "q": 2.7, "e": 14, "m": 5.2, "cli": 10, "ve": 11467.92}, {"c": "921MA BKW", "d": "REBOLO SAMBA MUSIC MADEIRA 50X12 PVC PRETO WOOD", "cat": "Percussões", "v": 2035.17, "q": 10.3, "e": 14, "m": 1.4, "cli": 28, "ve": 2770.09}, {"c": "909MM MA", "d": "REPIQUE DE MAO MAD.VERNIZ 30X12 ARO PRETO", "cat": "Percussões", "v": 2005.77, "q": 17.0, "e": 20, "m": 1.2, "cli": 26, "ve": 2359.73}, {"c": "BS-4 S MBK", "d": "BAIXO PHX MODERNA IV ATIVO PRETO", "cat": "Cordas", "v": 2002.44, "q": 2.1, "e": 24, "m": 11.2, "cli": 6, "ve": 22427.31}, {"c": "BIP-14 RD", "d": "BATERIA PHX INFANTIL 3 PCS 14 VINHO", "cat": "Acessórios", "v": 1957.46, "q": 3.1, "e": 18, "m": 5.7, "cli": 13, "ve": 11210.92}, {"c": "BIBY14-BK", "d": "BATERIA 3 PEÇAS THE BEATLES ABBEY ROAD", "cat": "Acessórios", "v": 1756.24, "q": 2.4, "e": 32, "m": 13.2, "cli": 7, "ve": 23141.04}, {"c": "84ABS-BK", "d": "PANDEIRO MEIA LUA ABS PRETO", "cat": "Percussões", "v": 1750.15, "q": 89.3, "e": 178, "m": 2.0, "cli": 58, "ve": 3489.1}, {"c": "951MA BKW", "d": "TANTAM SAMBA MUSIC MADEIRA 70X14 PVC PRETO WOOD", "cat": "Percussões", "v": 1743.89, "q": 6.6, "e": 6, "m": 0.9, "cli": 15, "ve": 1592.24}]}, "op3": {"total": 30300.73, "items": [{"c": "BS-5 G", "d": "BAIXO PHX TOP V ATIVO SAPELE", "cat": "Cordas", "v": 11725.26, "cli": 3, "e": 5}, {"c": "AC-1 RD", "d": "GUITARRA PHX SEMI-ACUSTICA VERMELHA", "cat": "Cordas", "v": 9758.91, "cli": 1, "e": 8}, {"c": "PLN-106", "d": "PELE 12 POL P3 SUPER GROSSA LEITOSA SAMBA MUSIC", "cat": "Acessórios", "v": 7791.71, "cli": 1, "e": 0}, {"c": "84A-YL", "d": "PANDEIRO ACRILICO AMARELO MEIA LUA", "cat": "Percussões", "v": 1024.86, "cli": 1, "e": 0}]}, "op4": {"Cordas": {"n": 91, "un": 1293, "val": 513626.71, "items": [{"c": "VIF-2", "d": "VIOLAO PHX DISNEY INFANTIL FROZEN ELSA E ANNA", "l": "Disney", "e": 154, "p": 429.62, "v": 66161.17}, {"c": "VIC-1", "d": "VIOLAO PHX DISNEY INFANTIL CARS MAC95", "l": "Disney", "e": 195, "p": 236.9, "v": 46195.91}, {"c": "VIP-1", "d": "VIOLAO PHX DISNEY INFANTIL PRINCESS", "l": "Disney", "e": 88, "p": 368.81, "v": 32455.7}, {"c": "VIM-S1", "d": "VIOLAO PHX MARVEL INFANTIL SPIDER", "l": "Marvel", "e": 85, "p": 368.81, "v": 31349.26}, {"c": "VIS-A1", "d": "VIOLAO PHX INFANTIL SNOOPY AMIGOS", "l": "Snoopy", "e": 125, "p": 236.9, "v": 29612.76}, {"c": "WAVE-02 SB", "d": "VIOLAO PHX ACO ELET. WAVE FOLK SUNBURST", "l": "PHX", "e": 15, "p": 1663.93, "v": 24959.02}, {"c": "VIM-H1", "d": "VIOLAO PHX MARVEL INFANTIL HULK", "l": "Marvel", "e": 59, "p": 368.81, "v": 21760.07}, {"c": "VIF-1", "d": "VIOLAO PHX DISNEY INFANTIL FROZEN ELSA OLAF", "l": "Disney", "e": 58, "p": 368.81, "v": 21391.26}, {"c": "VIP-3", "d": "VIOLAO PHX DISNEY INFANTIL PRINCESS", "l": "Disney", "e": 51, "p": 368.81, "v": 18809.55}, {"c": "VIC-2", "d": "VIOLAO PHX DISNEY INFANTIL CARS TEAM MAC", "l": "Disney", "e": 71, "p": 236.9, "v": 16820.05}, {"c": "VIM-C1", "d": "VIOLAO PHX MARVEL INFANTIL CAPITAO", "l": "Marvel", "e": 44, "p": 368.81, "v": 16227.85}, {"c": "VID-MN1", "d": "VIOLAO PHX DISNEY INFANTIL MINNIE", "l": "Disney", "e": 32, "p": 429.62, "v": 13747.78}, {"c": "LCS-101 NA", "d": "VIOLAO CAMERATA CONCERTISTA II CEDRO ABAULADO C/ CASE", "l": "Camerata", "e": 5, "p": 1841.06, "v": 9205.29}, {"c": "VIP-2", "d": "VIOLAO PHX DISNEY INFANTIL PRINCESS", "l": "Disney", "e": 23, "p": 368.81, "v": 8482.74}, {"c": "VID-MR1", "d": "VIOLAO PHX DISNEY INFANTIL MICKEY ROCKS", "l": "Disney", "e": 18, "p": 429.62, "v": 7733.12}, {"c": "NL47 BK", "d": "VIOLAO SERENNA CLASSICO NYLON PRETO", "l": "Serenna", "e": 19, "p": 400.68, "v": 7612.92}, {"c": "PX34 BK", "d": "VIOLAO PHX JUVENIL 3/4 PRETO", "l": "PHX", "e": 16, "p": 427.39, "v": 6838.27}, {"c": "WAVE-02 NA", "d": "VIOLAO PHX ACO ELET. WAVE FOLK NATURAL", "l": "PHX", "e": 4, "p": 1663.93, "v": 6655.74}, {"c": "VIC-3", "d": "VIOLAO PHX DISNEY INFANTIL CARS MAC", "l": "Disney", "e": 18, "p": 368.81, "v": 6638.67}, {"c": "GMS-K1", "d": "GUITARRA PHX MARVEL SPIDER MAN KIDS", "l": "Marvel", "e": 9, "p": 714.28, "v": 6428.51}, {"c": "PX31 WH", "d": "VIOLAO PHX INFANTIL 1/2 BRANCO", "l": "PHX", "e": 16, "p": 345.03, "v": 5520.48}, {"c": "NL47 NA", "d": "VIOLAO SERENNA CLASSICO NYLON NATURAL", "l": "Serenna", "e": 11, "p": 400.68, "v": 4407.48}, {"c": "VIP-4", "d": "VIOLAO PHX DISNEY INFANTIL PRINCESS", "l": "Disney", "e": 9, "p": 429.62, "v": 3866.56}, {"c": "TL-G SB", "d": "GUITARRA PHX TELECASTER SUNBURST", "l": "PHX", "e": 4, "p": 966.33, "v": 3865.32}, {"c": "AH-GC100 NA", "d": "VIOLAO J.WHITE ANATOMICO WESTERN100 CUT.ELET.NATURAL BB", "l": "J.White", "e": 2, "p": 1867.84, "v": 3735.67}]}, "Acessórios": {"n": 44, "un": 5166, "val": 248441.41, "items": [{"c": "91", "d": "BAQUETA POLIPROPILENO  PRETA PHX P/ TAMBORIM (PACOTE COM 10 UNIDADES)", "l": "PHX", "e": 1811, "p": 66.78, "v": 120938.58}, {"c": "AB-1", "d": "NO FEEDBACK P/ VIOLAO CLASSICO", "l": "PHX", "e": 2142, "p": 30.74, "v": 65847.44}, {"c": "DH-14P", "d": "PELE MUSIC REVESTIiDA C/ NAPA 14", "l": "Music Instrumentos", "e": 455, "p": 37.4, "v": 17015.54}, {"c": "DH-14T", "d": "PELE MUSIC TRANSPARENTE GROSSA 14", "l": "Music Instrumentos", "e": 320, "p": 23.21, "v": 7425.95}, {"c": "T35C", "d": "PRE EQUALIZADOR B-BAND T35C COMPLETO", "l": "PHX", "e": 20, "p": 259.75, "v": 5195.04}, {"c": "DS514C BK", "d": "BATERIA PHX INFANTIL 14 PRETA", "l": "PHX Mini", "e": 2, "p": 1904.18, "v": 3808.36}, {"c": "OP-1", "d": "OLEO P/ POLIR", "l": "PHX", "e": 87, "p": 40.21, "v": 3498.5}, {"c": "ESP03", "d": "ESTANDARTE VIOLINO MADEIRA PRETA 4/4 C/ MICROAFINACAO (3UN)", "l": "PHX", "e": 14, "p": 147.83, "v": 2069.6}, {"c": "LEG-5", "d": "FONE DE OUVIDO PHX BRANCO", "l": "PHX", "e": 21, "p": 96.54, "v": 2027.37}, {"c": "LEG-5 BK", "d": "FONE DE OUVIDO PHX PRETO", "l": "PHX", "e": 21, "p": 96.54, "v": 2027.37}, {"c": "DS516C BK", "d": "BATERIA PHX INFANTIL 16 PRETA", "l": "PHX Mini", "e": 1, "p": 2012.03, "v": 2012.03}, {"c": "PLN-111", "d": "PELE 20 POL P2 GROSSA LEITOSA SAMBA MUSIC", "l": NaN, "e": 40, "p": 50.09, "v": 2003.4}, {"c": "DS514C RD", "d": "BATERIA PHX INFANTIL 14 VINHO", "l": "PHX Mini", "e": 1, "p": 1904.18, "v": 1904.18}, {"c": "PAA031", "d": "CAPA PHX COURINO P/ REPIQUE", "l": "PHX", "e": 50, "p": 34.3, "v": 1715.13}, {"c": "LEG-5 RD", "d": "FONE DE OUVIDO PHX VERMELHO", "l": "PHX", "e": 15, "p": 96.54, "v": 1448.12}, {"c": "255", "d": "ESTEIRINHA DE CAIXA 14X24 FIOS", "l": "PHX", "e": 46, "p": 27.94, "v": 1285.07}, {"c": "DH-11B", "d": "PELE MUSIC POLYESTER GROSSO PRETO 11", "l": "Music Instrumentos", "e": 30, "p": 27.06, "v": 811.71}, {"c": "NEOP-2", "d": "MINI AMPLIFICADOR PHX PORTATIL", "l": "PHX", "e": 4, "p": 200.92, "v": 803.68}, {"c": "B15", "d": "AMPLIFICADOR ASHDOWN PHX PARA CONTRABAIXO 15W - 127V", "l": NaN, "e": 1, "p": 745.71, "v": 745.71}, {"c": "JX-39", "d": "ESTANTE PHX P/ 9 INSTRUMENTOS", "l": "PHX", "e": 3, "p": 238.98, "v": 716.95}, {"c": "DH-10RT", "d": "PELE MUSIC HOLOGRAFICA 10", "l": "Music Instrumentos", "e": 17, "p": 40.72, "v": 692.32}, {"c": "JX-33", "d": "ESTANTE PHX P/ 3 INSTRUMENTOS", "l": "PHX", "e": 5, "p": 130.78, "v": 653.89}, {"c": "RPH-1 RD", "d": "COFRE INFANTIL VERMELHO", "l": "PHX", "e": 3, "p": 208.38, "v": 625.13}, {"c": "RPH-1 BL", "d": "COFRE INFANTIL AZUL", "l": "PHX", "e": 3, "p": 208.38, "v": 625.13}, {"c": "NEOP-1", "d": "MINI AMPLIFICADOR PHX DE CINTURA", "l": "PHX", "e": 2, "p": 200.92, "v": 401.84}]}}, "op5": {"sp": [{"n": "FENIX MUSIC INSTRUMENTOS MUSICAIS EIRELI", "t": 95801.93, "aces": 1183.35, "cord": 94618.58}, {"n": "IVSOM INSTRUMENTOS MUSICAIS LTDA", "t": 54541.94, "aces": 54541.94, "cord": 0.0}, {"n": "FENIX EDITORA E DISTRIBUIDORA DE PRODUTOS EDUCACIONAIS LIMITADA", "t": 36873.36, "aces": 36873.36, "cord": 0.0}, {"n": "STRUMMIX COMERCIO DE INSTRUMENTOS MUSICAIS E ACESSORIOS LTDA", "t": 36739.63, "aces": 1010.38, "cord": 35729.25}, {"n": "MIXTURADA DE PRODUTOS LTDA", "t": 22715.53, "aces": 6886.13, "cord": 15829.4}, {"n": "MJ12 VENDAS E ASSISTENCIAS LTDA", "t": 22606.18, "aces": 0.0, "cord": 22606.18}, {"n": "A SILVA MENDES INSTR.MUSICAIS - ME", "t": 19334.65, "aces": 0.0, "cord": 19334.65}, {"n": "X5 INSTR.MUSICAIS EIRELI - EPP", "t": 19209.47, "aces": 0.0, "cord": 19209.47}, {"n": "DIKA MAQUINAS EQUIPAMENTOS PARA GASTRONOMIA LTDA", "t": 18472.83, "aces": 9180.93, "cord": 9291.9}, {"n": "T4 MUSICAL - INSTRUMENTOS MUSICAIS LTDA.", "t": 18387.57, "aces": 0.0, "cord": 18387.57}, {"n": "HITEXX MUSIC COMERCIO LTDA", "t": 17891.07, "aces": 0.0, "cord": 17891.07}, {"n": "DESTROYER SOUND COMERCIO DE INSTRUMENTOS MUSICAIS UNIPESSOAL LIMITADA", "t": 17819.95, "aces": 2804.93, "cord": 15015.02}, {"n": "HARMONIX LTDA", "t": 16793.1, "aces": 129.44, "cord": 16663.66}, {"n": "GROOVER INSTRUMENTOS MUSICAIS LTDA", "t": 13380.3, "aces": 0.0, "cord": 13380.3}, {"n": "ARI LUIS MENDES DE ARAUJO 26805827809", "t": 12131.18, "aces": 0.0, "cord": 12131.18}], "sc": [{"n": "MAGAZINE PRO COMERCIAL LTDA", "t": 234969.33, "perc": 212127.26, "aces": 22842.07}, {"n": "O LOJINHA DO HASSAN EIRELI", "t": 220563.19, "perc": 220563.19, "aces": 0.0}, {"n": "FRANCA E STELLER COMERCIO DE UTILIDADES DOMESTICAS LTDA", "t": 181122.75, "perc": 177635.19, "aces": 3487.56}, {"n": "FSA BRASIL IND.COM.E DISTRIBUICAO EIRELI", "t": 58590.64, "perc": 58590.64, "aces": 0.0}, {"n": "TEC SERV EMPRENDIMENTOS LTDA", "t": 55205.62, "perc": 53234.8, "aces": 1970.82}, {"n": "A L DA SILVA MILHOMEM COMERCIO SOM E ACESSORIOS EI", "t": 54860.67, "perc": 54860.67, "aces": 0.0}, {"n": "IVSOM INSTRUMENTOS MUSICAIS LTDA", "t": 54541.94, "perc": 0.0, "aces": 54541.94}, {"n": "SHALON MUSIC - COMERCIO DE INSTRUMENTOS MUSICAIS LTDA", "t": 50123.15, "perc": 50123.15, "aces": 0.0}, {"n": "SIDNEY BESERRA DA SILVA", "t": 47765.64, "perc": 47765.64, "aces": 0.0}, {"n": "WEB MUSIC SHOP COM.DE INSTR. EIRELI - ME", "t": 45943.4, "perc": 45943.4, "aces": 0.0}, {"n": "ESMILDO F.GOMES VILAR - ME", "t": 45421.12, "perc": 43495.74, "aces": 1925.38}, {"n": "IANNISTORE COMERCIO INSTRUMENTOS MUSICAIS E ACESSORIOS LTDA", "t": 45073.39, "perc": 45073.39, "aces": 0.0}, {"n": "LEONARDO MAGNO SAMPAIO - ME", "t": 43259.09, "perc": 40109.28, "aces": 3149.81}, {"n": "ANDRE PEREIRA LTDA", "t": 42033.32, "perc": 39130.71, "aces": 2902.61}, {"n": "FENIX EDITORA E DISTRIBUIDORA DE PRODUTOS EDUCACIONAIS LIMITADA", "t": 36873.36, "perc": 0.0, "aces": 36873.36}], "sa": [{"n": "RICIERI CALAIS DUQUE", "t": 306768.0, "perc": 78766.3, "cord": 228001.7}, {"n": "O LOJINHA DO HASSAN EIRELI", "t": 220563.19, "perc": 220563.19, "cord": 0.0}, {"n": "M.F. PASSARINHO ARTIGOS ELETRONICOS", "t": 213722.12, "perc": 207753.46, "cord": 5968.66}, {"n": "MAGOS DA MUSICA LTDA", "t": 105336.93, "perc": 422.19, "cord": 104914.74}, {"n": "FSA BRASIL IND.COM.E DISTRIBUICAO EIRELI", "t": 58590.64, "perc": 58590.64, "cord": 0.0}, {"n": "A L DA SILVA MILHOMEM COMERCIO SOM E ACESSORIOS EI", "t": 54860.67, "perc": 54860.67, "cord": 0.0}, {"n": "SHALON MUSIC - COMERCIO DE INSTRUMENTOS MUSICAIS LTDA", "t": 50123.15, "perc": 50123.15, "cord": 0.0}, {"n": "SIDNEY BESERRA DA SILVA", "t": 47765.64, "perc": 47765.64, "cord": 0.0}, {"n": "WEB MUSIC SHOP COM.DE INSTR. EIRELI - ME", "t": 45943.4, "perc": 45943.4, "cord": 0.0}, {"n": "IANNISTORE COMERCIO INSTRUMENTOS MUSICAIS E ACESSORIOS LTDA", "t": 45073.39, "perc": 45073.39, "cord": 0.0}, {"n": "TOP SOM LTDA", "t": 35380.91, "perc": 35380.91, "cord": 0.0}, {"n": "PENIEL COMERCIO DE INSTRUMENTOS MUSICAIS LTDA", "t": 29534.63, "perc": 29534.63, "cord": 0.0}, {"n": "REDENCAO COM.INSTR.MUSICAIS EIRELI - EPP", "t": 27542.07, "perc": 27542.07, "cord": 0.0}, {"n": "SUCESSO MUSICAL LTDA - ME", "t": 24523.67, "perc": 24523.67, "cord": 0.0}, {"n": "53.656.696 RODOLFO CANELES SCUTELLA", "t": 22852.76, "perc": 22852.76, "cord": 0.0}]}};
+const R = D.resumo;
+const fmt = v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const fmtD = v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fN = v=>v.toLocaleString('pt-BR');
+const catBg = c => c==='Percussões'?'bg-p':c==='Cordas'?'bg-c':'bg-a';
+const catColor = c => c==='Percussões'?'var(--perc)':c==='Cordas'?'var(--cord)':'var(--acess)';
+const filt = (id,q)=>document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.textContent.toLowerCase().includes(q.toLowerCase())?'':'none');
+
+Chart.defaults.color='#6a7192';Chart.defaults.borderColor='#1f2538';Chart.defaults.font.family="'Plus Jakarta Sans',sans-serif";
+const COLORS = {perc:'#eab308',cord:'#06b6d4',acess:'#8b5cf6'};
+
+let currentPage = 'home';
+function go(pg){
+  currentPage = pg;
+  render();
+}
+
+function render(){
+  const app = document.getElementById('app');
+  if(currentPage==='home') renderHome(app);
+  else if(currentPage==='op1') renderOp1(app);
+  else if(currentPage==='op2') renderOp2(app);
+  else if(currentPage==='op3') renderOp3(app);
+  else if(currentPage==='op4') renderOp4(app);
+  else if(currentPage==='op5') renderOp5(app);
+}
+
+function backBtn(){return `<button class="back" onclick="go('home')">← Voltar ao Painel</button>`;}
+
+// ============ HOME ============
+function renderHome(el){
+  const pct = Math.round(R.media_ult6/R.meta*100);
+  let h = `
+  <div class="st"><span class="bar" style="background:var(--perc)"></span>Diagnóstico — 26 Meses de Dados</div>
+  <div class="gm">
+    <div style="font-size:12px;color:var(--t2);text-transform:uppercase;letter-spacing:1px;font-weight:600">Média últimos 6 meses vs Meta</div>
+    <div class="gm-bar"><div class="gm-fill" style="width:${pct}%;background:linear-gradient(90deg,var(--perc),var(--orange))">${pct}%</div></div>
+    <div class="gm-row"><span>Média 6M: <strong style="color:var(--t)">${fmt(R.media_ult6)}</strong></span><span>Gap: <strong style="color:var(--red)">${fmt(R.gap)}</strong> (+${R.gap_pct}%)</span><span>Meta: <strong style="color:var(--perc)">${fmt(R.meta)}</strong></span></div>
+  </div>
+  <div class="kr">
+    <div class="k kp"><div class="kl">Percussão (média 6M)</div><div class="kv" style="color:var(--perc)">${fmt(R.perc_ult6)}</div><div class="ks">🏭 Fabricação própria · sem limite</div></div>
+    <div class="k kc"><div class="kl">Cordas (média 6M)</div><div class="kv" style="color:var(--cord)">${fmt(R.cord_ult6)}</div><div class="ks">📦 Importados · depende de estoque</div></div>
+    <div class="k ka"><div class="kl">Acessórios (média 6M)</div><div class="kv" style="color:var(--acess)">${fmt(R.acess_ult6)}</div><div class="ks">📦 Comprados · depende de estoque</div></div>
+    <div class="k kr2"><div class="kl">Gap para R$ 1.200K</div><div class="kv" style="color:var(--red)">+${fmt(R.gap)}</div><div class="ks">Crescimento necessário: +${R.gap_pct}%</div></div>
+    <div class="k kg"><div class="kl">Meses ≥ R$ 1.200K</div><div class="kv">${R.meses_acima}/26</div><div class="ks">Melhor: ${R.melhor_mes} (${fmt(R.melhor_val)})</div></div>
+    <div class="k ko"><div class="kl">Média Geral 26M</div><div class="kv" style="font-size:18px">${fmt(R.media_geral)}</div><div class="ks">Total: ${fmt(R.fat_total)}</div></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--perc)"></div>Percussão (fabricação própria)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--cord)"></div>Cordas (importados)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--acess)"></div>Acessórios</div>
+  </div>
+
+  <div class="cg">
+    <div class="cb full"><div class="ct"><span class="dt" style="background:var(--perc)"></span>Evolução Mensal por Categoria (Jan/2024 – Fev/2026)</div><canvas id="chEvo"></canvas></div>
+  </div>
+  <div class="cg">
+    <div class="cb"><div class="ct"><span class="dt" style="background:var(--cord)"></span>Sazonalidade Média por Mês do Ano</div><canvas id="chSeason"></canvas></div>
+    <div class="cb"><div class="ct"><span class="dt" style="background:var(--acess)"></span>Composição Acumulada por Categoria</div><canvas id="chPie"></canvas></div>
+  </div>
+
+  <div class="st" style="margin-top:8px"><span class="bar" style="background:var(--orange)"></span>5 Alavancas para Chegar a R$ 1.200K</div>
+  <div class="alav">`;
+
+  const alavs = [
+    {id:'op1',icon:'🔴',bg:'rgba(239,68,68,.08)',color:'var(--red)',title:'Reposição Urgente',
+     desc:`${D.op1.items.length} produtos vendendo bem mas com estoque zerado. Cordas são <strong>importadas</strong> — precisa programar reposição. Perda de ${fmt(D.op1.total)}/mês em vendas por falta de produto.`,
+     val:D.op1.total,label:'/mês perdido'},
+    {id:'op2',icon:'🚀',bg:'rgba(37,99,235,.08)',color:'var(--blue)',title:'Acelerar Produtos com Estoque',
+     desc:`${D.op2.items.length} produtos com bom estoque e demanda comprovada. Percussão = <strong>fabricação própria</strong>, pode produzir mais. Cordas e Acessórios = empurrar estoque existente.`,
+     val:D.op2.total,label:'/mês atual (potencial +30%)'},
+    {id:'op3',icon:'🎯',bg:'rgba(139,92,246,.08)',color:'var(--acess)',title:'Expandir Base de Clientes',
+     desc:`${D.op3.items.length} produtos de alto valor vendidos para 1-3 clientes. Risco de concentração + oportunidade de crescimento exponencial ao diversificar base.`,
+     val:D.op3.total,label:'/mês concentrado'},
+    {id:'op4',icon:'💰',bg:'rgba(16,185,129,.08)',color:'var(--green)',title:'Liquidar Estoque Parado',
+     desc:`Produtos que <strong>não venderam nos últimos 6 meses</strong>. Cordas importadas paradas = capital preso em dólar. Acessórios parados = custo de armazenagem. Liquidar = gerar caixa.`,
+     val:(D.op4.Cordas?.val||0)+(D.op4['Acessórios']?.val||0),label:' em estoque parado'},
+    {id:'op5',icon:'🔄',bg:'rgba(6,182,212,.08)',color:'var(--cord)',title:'Cross-sell por Cliente',
+     desc:`Clientes grandes comprando apenas 1-2 categorias. Quem compra Percussão (fab. própria) pode comprar Cordas (importadas). Custo de aquisição = zero.`,
+     val:0,label:''},
+  ];
+
+  alavs.forEach(a => {
+    h += `<div class="alav-card" onclick="go('${a.id}')">
+      <div class="alav-icon" style="background:${a.bg}">${a.icon}</div>
+      <div class="alav-body"><h4>${a.title}</h4><p>${a.desc}</p></div>
+      ${a.val ? `<div class="alav-val"><div class="big" style="color:${a.color}">${fmt(a.val)}</div><div class="sm">${a.label}</div></div>` : '<div class="alav-val"></div>'}
+    </div>`;
+  });
+  h += '</div></div>';
+  // Removed extra closing div - the alav div closes it
+
+  el.innerHTML = h; // Set without extra wrapping
+
+  // Charts
+  setTimeout(()=>{
+    const meses = D.mensal.map(m=>m.mes.replace('2024-','24/').replace('2025-','25/').replace('2026-','26/'));
+    const cats = ['Percussões','Cordas','Acessórios'];
+    const cColors = [COLORS.perc, COLORS.cord, COLORS.acess];
+
+    // Evolution stacked bar
+    new Chart(document.getElementById('chEvo'),{
+      type:'bar',
+      data:{
+        labels:meses,
+        datasets: cats.map((cat,i)=>({
+          label:cat, backgroundColor:cColors[i],
+          data:D.mensal.map(m => D.cat_mensal[m.mes]?.[cat]||0)
+        })).concat([{
+          type:'line',label:'Meta R$1.200K',
+          data:Array(meses.length).fill(1200000),
+          borderColor:'rgba(239,68,68,.5)',borderDash:[6,3],pointRadius:0,borderWidth:2,fill:false
+        }])
+      },
+      options:{responsive:true,plugins:{legend:{position:'bottom',labels:{usePointStyle:true,padding:12,font:{size:11}}},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+fmt(ctx.raw)}}},scales:{x:{stacked:true,grid:{display:false},ticks:{font:{size:10}}},y:{stacked:true,ticks:{callback:v=>fmt(v),font:{size:10}},grid:{color:'#151a28'}}}}
+    });
+
+    // Seasonality
+    const mNames = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    new Chart(document.getElementById('chSeason'),{
+      type:'bar',
+      data:{labels:D.sazon.map(s=>mNames[s.m-1]),datasets:[{label:'Média Mensal',data:D.sazon.map(s=>s.avg),backgroundColor:D.sazon.map(s=>s.avg>=1200000?COLORS.perc:'rgba(234,179,8,.4)'),borderRadius:4}]},
+      options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>fmt(ctx.raw)}}},scales:{y:{ticks:{callback:v=>fmt(v),font:{size:10}},grid:{color:'#151a28'}},x:{grid:{display:false}}}}
+    });
+
+    // Pie
+    new Chart(document.getElementById('chPie'),{
+      type:'doughnut',
+      data:{labels:cats,datasets:[{data:[R.perc_total,R.cord_total,R.acess_total],backgroundColor:cColors,borderWidth:0}]},
+      options:{plugins:{legend:{position:'bottom',labels:{padding:12,usePointStyle:true,font:{size:11}}},tooltip:{callbacks:{label:ctx=>ctx.label+': '+fmt(ctx.raw)+' ('+Math.round(ctx.raw/R.fat_total*100)+'%)'}}}}
+    });
+  },50);
+}
+
+// ============ OP PAGES ============
+function makeTable(id,headers,rows,cnt){
+  let h = `<div class="tw"><div class="twh"><h3>${headers.title||''}</h3><div style="display:flex;gap:8px;align-items:center">${headers.search?`<input type="text" class="srch" placeholder="Buscar..." oninput="filt('${id}',this.value)">`:''}${cnt?`<span class="cnt">${cnt}</span>`:''}</div></div><div class="stb"><table id="${id}"><thead><tr>`;
+  headers.cols.forEach(c=>h+=`<th${c.r?' class="rt"':''}>${c.t}</th>`);
+  h += '</tr></thead><tbody>';
+  rows.forEach(r=>h+=`<tr>${r}</tr>`);
+  h += '</tbody></table></div></div>';
+  return h;
+}
+
+function renderOp1(el){
+  let h = backBtn();
+  h += `<div class="st"><span class="bar" style="background:var(--red)"></span>🔴 Reposição Urgente — ${fmt(D.op1.total)}/mês Perdidos</div>`;
+  h += `<div class="kr">
+    <div class="k kr2"><div class="kl">Perda Mensal</div><div class="kv" style="color:var(--red)">${fmt(D.op1.total)}</div><div class="ks">Vendas perdidas por falta de estoque</div></div>
+    <div class="k ko"><div class="kl">Produtos Afetados</div><div class="kv">${D.op1.items.length}</div><div class="ks">Com demanda ativa e estoque zero</div></div>
+    <div class="k kc"><div class="kl">Cordas (importadas)</div><div class="kv" style="color:var(--cord)">${fmt(D.op1.items.filter(i=>i.cat==='Cordas').reduce((s,i)=>s+i.v,0))}</div><div class="ks">📦 Necessita importação · lead time longo</div></div>
+    <div class="k ka"><div class="kl">Acessórios</div><div class="kv" style="color:var(--acess)">${fmt(D.op1.items.filter(i=>i.cat==='Acessórios').reduce((s,i)=>s+i.v,0))}</div><div class="ks">📦 Reposição via compra/produção</div></div>
+  </div>`;
+  h += `<div class="ins ir"><h4>⚠️ Cada dia sem estoque é venda perdida</h4><p>Estes produtos têm demanda comprovada nos últimos 6 meses mas estoque zerado. <strong>Cordas são importadas</strong> — o lead time de reposição é maior, então priorize os pedidos de importação imediatamente. Para acessórios de fabricação nacional, a reposição pode ser mais rápida.</p></div>`;
+  
+  const rows = D.op1.items.map((r,i)=>`<td class="mono" style="color:var(--t2)">${i+1}</td><td class="mono" style="font-size:11px">${r.c}</td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis">${r.d}</td><td><span class="bg ${catBg(r.cat)}">${r.cat}</span></td><td class="rt mono" style="color:var(--red);font-weight:700">${fmtD(r.v)}</td><td class="rt mono">${fN(Math.round(r.q))}</td><td style="text-align:center">${r.cli}</td><td>${r.v>5000?'<span class="bg bg-r">URGENTE</span>':r.v>1000?'<span class="bg bg-o">Média</span>':'<span class="bg bg-g">Normal</span>'}</td>`);
+  h += makeTable('tR',{title:'Produtos sem estoque com demanda nos últimos 6 meses',search:true,cols:[{t:'#'},{t:'Código'},{t:'Descrição'},{t:'Cat.'},{t:'Perda/Mês',r:1},{t:'Qtd/Mês',r:1},{t:'Clientes'},{t:'Prioridade'}]},rows,D.op1.items.length+' itens');
+  
+  h += `<div class="ins ic"><h4>📋 Plano de Ação Reposição</h4><p><strong>1. Cordas importadas:</strong> Levantar todos os itens Cordas desta lista e enviar pedido de importação HOJE. Lead time típico: 60-90 dias. Enquanto isso, negociar com clientes prazo de entrega.<br><strong>2. Acessórios nacionais:</strong> Verificar fornecedores locais para peles, encordoamentos, captadores. Prazo: 15-30 dias.<br><strong>3. Priorizar por valor:</strong> Itens marcados "URGENTE" (>R$5K/mês) primeiro.</p></div>`;
+  el.innerHTML = h;
+}
+
+function renderOp2(el){
+  let h = backBtn();
+  h += `<div class="st"><span class="bar" style="background:var(--cord)"></span>🚀 Acelerar Vendas — ${fmt(D.op2.total)}/mês com Estoque Disponível</div>`;
+  h += `<div class="kr">
+    <div class="k kp"><div class="kl">Percussão (fab. própria)</div><div class="kv" style="color:var(--perc)">${fmt(D.op2.items.filter(i=>i.cat==='Percussões').reduce((s,i)=>s+i.v,0))}</div><div class="ks">🏭 Pode aumentar produção sob demanda</div></div>
+    <div class="k kc"><div class="kl">Cordas (importados)</div><div class="kv" style="color:var(--cord)">${fmt(D.op2.items.filter(i=>i.cat==='Cordas').reduce((s,i)=>s+i.v,0))}</div><div class="ks">📦 Vender estoque existente mais rápido</div></div>
+    <div class="k ka"><div class="kl">Acessórios</div><div class="kv" style="color:var(--acess)">${fmt(D.op2.items.filter(i=>i.cat==='Acessórios').reduce((s,i)=>s+i.v,0))}</div><div class="ks">📦 Push em kits e venda casada</div></div>
+    <div class="k kg"><div class="kl">Valor Total em Estoque</div><div class="kv" style="color:var(--green)">${fmt(D.op2.items.reduce((s,i)=>s+i.ve,0))}</div><div class="ks">Receita potencial disponível agora</div></div>
+  </div>`;
+  h += `<div class="ins"><h4>🚀 Estratégia por Categoria</h4><p><strong>Percussão (fabricação própria):</strong> Aqui é o motor! Pode produzir o quanto precisar. Foco em aumentar volume nos campeões de venda — rebolos, pandeiros, timbas, surdos. Negociar pedidos maiores com clientes recorrentes.<br><strong>Cordas (importados):</strong> Estoque finito. Priorizar giro rápido dos violões J.White, Camerata e PHX que já têm demanda. Não deixar envelhecer no estoque.<br><strong>Acessórios:</strong> Venda casada com percussão (peles + instrumentos). Kits de musicalização infantil para escolas.</p></div>`;
+  
+  const rows = D.op2.items.map((r,i)=>{
+    const cov = r.m<1.5?'<span class="bg bg-r">'+r.m+'m</span>':r.m<4?'<span class="bg bg-o">'+r.m+'m</span>':'<span class="bg bg-g">'+r.m+'m</span>';
+    return `<td class="mono" style="color:var(--t2)">${i+1}</td><td class="mono" style="font-size:11px">${r.c}</td><td style="max-width:220px;overflow:hidden;text-overflow:ellipsis">${r.d}</td><td><span class="bg ${catBg(r.cat)}">${r.cat.substring(0,4)}</span></td><td class="rt mono" style="font-weight:600">${fmt(r.v)}</td><td class="rt mono">${fN(Math.round(r.q))}</td><td class="rt mono">${fN(r.e)}</td><td>${cov}</td><td style="text-align:center">${r.cli}</td><td class="rt mono" style="color:var(--cord)">${fmt(r.ve)}</td>`;
+  });
+  h += makeTable('tP',{title:'Produtos vendendo com estoque disponível — empurrar volume',search:true,cols:[{t:'#'},{t:'Código'},{t:'Descrição'},{t:'Cat.'},{t:'Venda/Mês',r:1},{t:'Qtd/Mês',r:1},{t:'Estoque',r:1},{t:'Cobertura'},{t:'Cli'},{t:'Valor Estoque',r:1}]},rows,D.op2.items.length+' itens');
+  el.innerHTML = h;
+}
+
+function renderOp3(el){
+  let h = backBtn();
+  h += `<div class="st"><span class="bar" style="background:var(--acess)"></span>🎯 Expandir Base — ${fmt(D.op3.total)}/mês Concentrados</div>`;
+  h += `<div class="kr">
+    <div class="k ka"><div class="kl">Faturamento Concentrado</div><div class="kv" style="color:var(--acess)">${fmt(D.op3.total)}</div><div class="ks">/mês em apenas 1-3 clientes por produto</div></div>
+    <div class="k kr2"><div class="kl">Produtos em Risco</div><div class="kv">${D.op3.items.length}</div><div class="ks">Perder 1 cliente = perder o produto</div></div>
+  </div>`;
+  h += `<div class="ins" style="border-left-color:var(--acess)"><h4>🎯 Risco e Oportunidade</h4><p>Produtos de alto valor vendidos para pouquíssimos clientes. Se <strong>um único cliente parar de comprar</strong>, o faturamento cai drasticamente. A solução é <strong>expandir a base</strong>: ofertar estes mesmos produtos para outros clientes do mesmo perfil. <strong>Percussão (fab. própria)</strong> pode escalar sem limite. <strong>Cordas (importados)</strong> precisa garantir estoque antes de expandir.</p></div>`;
+  
+  const rows = D.op3.items.map((r,i)=>{
+    const pot = r.cli===1?'<span class="bg bg-r">1→ expandir p/ 5+</span>':r.cli<=2?'<span class="bg bg-o">2→ expandir p/ 8+</span>':'<span class="bg bg-a">3→ expandir p/ 10+</span>';
+    return `<td class="mono" style="color:var(--t2)">${i+1}</td><td class="mono" style="font-size:11px">${r.c}</td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis">${r.d}</td><td><span class="bg ${catBg(r.cat)}">${r.cat}</span></td><td class="rt mono" style="font-weight:700;color:var(--acess)">${fmt(r.v)}</td><td style="text-align:center;font-weight:700;color:var(--orange)">${r.cli}</td><td class="rt mono">${fN(r.e)}</td><td>${pot}</td>`;
+  });
+  h += makeTable('tE',{title:'Produtos de alto valor com base concentrada',search:false,cols:[{t:'#'},{t:'Código'},{t:'Descrição'},{t:'Cat.'},{t:'Venda/Mês',r:1},{t:'Clientes'},{t:'Estoque',r:1},{t:'Ação'}]},rows,D.op3.items.length+' itens');
+  el.innerHTML = h;
+}
+
+function renderOp4(el){
+  const cordV = D.op4.Cordas?.val||0;
+  const acessV = D.op4['Acessórios']?.val||0;
+  let h = backBtn();
+  h += `<div class="st"><span class="bar" style="background:var(--green)"></span>💰 Liquidar Estoque Parado — ${fmt(cordV+acessV)} em Capital Preso</div>`;
+  h += `<div class="kr">
+    <div class="k kc"><div class="kl">Cordas Importadas Paradas</div><div class="kv" style="color:var(--cord)">${fmt(cordV)}</div><div class="ks">${D.op4.Cordas?.n||0} SKUs · ${fN(D.op4.Cordas?.un||0)} unidades · CAPITAL EM DÓLAR</div></div>
+    <div class="k ka"><div class="kl">Acessórios Parados</div><div class="kv" style="color:var(--acess)">${fmt(acessV)}</div><div class="ks">${D.op4['Acessórios']?.n||0} SKUs · ${fN(D.op4['Acessórios']?.un||0)} unidades</div></div>
+    <div class="k kg"><div class="kl">Total Capital Preso</div><div class="kv" style="color:var(--green)">${fmt(cordV+acessV)}</div><div class="ks">Liquidar 50% = +${fmt((cordV+acessV)*.5/4)}/mês por 4 meses</div></div>
+  </div>`;
+  h += `<div class="ins ic"><h4>💡 Cordas Importadas — R$ ${Math.round(cordV/1000)}K parados em dólar</h4><p>Violões Disney, Marvel, Snoopy e outros que <strong>não venderam nos últimos 6 meses</strong>. Como são <strong>importados</strong>, o capital está preso em moeda forte. Cada mês parado é depreciação real. Sugestões: <strong>(1)</strong> Kit "Primeiro Violão" com desconto progressivo por volume; <strong>(2)</strong> Parcerias com escolas de música; <strong>(3)</strong> Marketplace (Mercado Livre, Amazon) para alcance nacional; <strong>(4)</strong> Ofertas relâmpago para base de clientes existente.</p></div>`;
+  h += `<div class="ins" style="border-left-color:var(--acess)"><h4>💡 Acessórios — R$ ${Math.round(acessV/1000)}K parados</h4><p><strong>Kits Beatles</strong> (MTB) com quase R$ 500K parados — posicionar para mercado de musicalização infantil e escolas. <strong>No Feedback AB-1</strong> (2.142 unidades) — venda casada com violões. <strong>Baterias infantis</strong> — campanha focada em datas comemorativas (Dia das Crianças, Natal).</p></div>`;
+
+  // Cordas table
+  if(D.op4.Cordas?.items){
+    const rows = D.op4.Cordas.items.map(r=>{
+      const act = r.v>30000?'<span class="bg bg-r">Kit Promo Urgente</span>':r.v>10000?'<span class="bg bg-o">Combo + Desconto</span>':'<span class="bg bg-g">Oferta pontual</span>';
+      return `<td class="mono" style="font-size:11px">${r.c}</td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis">${r.d}</td><td><span class="bg bg-c">${r.l}</span></td><td class="rt mono">${fN(r.e)}</td><td class="rt mono">${fmtD(r.p)}</td><td class="rt mono" style="color:var(--cord);font-weight:700">${fmt(r.v)}</td><td>${act}</td>`;
+    });
+    h += makeTable('tLC',{title:'Cordas IMPORTADAS sem venda em 6 meses — Liquidar',search:false,cols:[{t:'Código'},{t:'Descrição'},{t:'Linha'},{t:'Estoque',r:1},{t:'Preço Base',r:1},{t:'Valor Preso',r:1},{t:'Ação'}]},rows,D.op4.Cordas.items.length+' itens');
+  }
+  if(D.op4['Acessórios']?.items){
+    const rows = D.op4['Acessórios'].items.map(r=>{
+      const act = r.v>10000?'<span class="bg bg-r">Campanha</span>':r.v>3000?'<span class="bg bg-o">Combo</span>':'<span class="bg bg-g">Promoção</span>';
+      return `<td class="mono" style="font-size:11px">${r.c}</td><td style="max-width:240px;overflow:hidden;text-overflow:ellipsis">${r.d}</td><td><span class="bg bg-a">${r.l}</span></td><td class="rt mono">${fN(r.e)}</td><td class="rt mono">${fmtD(r.p)}</td><td class="rt mono" style="color:var(--acess);font-weight:700">${fmt(r.v)}</td><td>${act}</td>`;
+    });
+    h += makeTable('tLA',{title:'Acessórios sem venda em 6 meses — Liquidar',search:false,cols:[{t:'Código'},{t:'Descrição'},{t:'Linha'},{t:'Estoque',r:1},{t:'Preço Base',r:1},{t:'Valor Preso',r:1},{t:'Ação'}]},rows,D.op4['Acessórios'].items.length+' itens');
+  }
+  el.innerHTML = h;
+}
+
+function renderOp5(el){
+  let h = backBtn();
+  h += `<div class="st"><span class="bar" style="background:var(--cord)"></span>🔄 Cross-sell — Clientes Comprando Apenas 1-2 Categorias</div>`;
+  h += `<div class="ins" style="border-left-color:var(--cord)"><h4>🔄 As maiores oportunidades de receita incremental</h4><p>Clientes que já confiam na PHX mas compram apenas uma categoria. <strong>Percussão é fabricação própria</strong> — pode ofertar a qualquer cliente sem restrição. <strong>Cordas são importadas</strong> — ofertar com estoque disponível. Custo de aquisição de cada conversão = <strong>zero</strong>.</p></div>`;
+
+  // Sem Percussão
+  if(D.op5.sp.length){
+    const rows = D.op5.sp.map((r,i)=>{
+      let cats = [];
+      if(r.acess>0) cats.push(`<span class="bg bg-a">Acess ${fmt(r.acess)}</span>`);
+      if(r.cord>0) cats.push(`<span class="bg bg-c">Cord ${fmt(r.cord)}</span>`);
+      return `<td class="mono" style="color:var(--t2)">${i+1}</td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis">${r.n}</td><td class="rt mono" style="font-weight:700">${fmt(r.t)}</td><td>${cats.join(' ')}</td><td><span class="bg bg-p">→ Oferecer Percussão 🏭</span></td>`;
+    });
+    h += makeTable('tSP',{title:'🥁 Grandes clientes SEM Percussão — oferecer fabricação própria',search:false,cols:[{t:'#'},{t:'Cliente'},{t:'Total 6M',r:1},{t:'Já Compra'},{t:'Oportunidade'}]},rows,D.op5.sp.length+' clientes');
+  }
+  if(D.op5.sc.length){
+    const rows = D.op5.sc.map((r,i)=>{
+      let cats = [];
+      if(r.perc>0) cats.push(`<span class="bg bg-p">Perc ${fmt(r.perc)}</span>`);
+      if(r.acess>0) cats.push(`<span class="bg bg-a">Acess ${fmt(r.acess)}</span>`);
+      return `<td class="mono" style="color:var(--t2)">${i+1}</td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis">${r.n}</td><td class="rt mono" style="font-weight:700">${fmt(r.t)}</td><td>${cats.join(' ')}</td><td><span class="bg bg-c">→ Oferecer Cordas 📦</span></td>`;
+    });
+    h += makeTable('tSC',{title:'🎸 Grandes clientes SEM Cordas — oferecer importados com estoque',search:false,cols:[{t:'#'},{t:'Cliente'},{t:'Total 6M',r:1},{t:'Já Compra'},{t:'Oportunidade'}]},rows,D.op5.sc.length+' clientes');
+  }
+  if(D.op5.sa.length){
+    const rows = D.op5.sa.map((r,i)=>{
+      let cats = [];
+      if(r.perc>0) cats.push(`<span class="bg bg-p">Perc ${fmt(r.perc)}</span>`);
+      if(r.cord>0) cats.push(`<span class="bg bg-c">Cord ${fmt(r.cord)}</span>`);
+      return `<td class="mono" style="color:var(--t2)">${i+1}</td><td style="max-width:250px;overflow:hidden;text-overflow:ellipsis">${r.n}</td><td class="rt mono" style="font-weight:700">${fmt(r.t)}</td><td>${cats.join(' ')}</td><td><span class="bg bg-a">→ Oferecer Acessórios</span></td>`;
+    });
+    h += makeTable('tSA',{title:'🔧 Grandes clientes SEM Acessórios — venda casada',search:false,cols:[{t:'#'},{t:'Cliente'},{t:'Total 6M',r:1},{t:'Já Compra'},{t:'Oportunidade'}]},rows,D.op5.sa.length+' clientes');
+  }
+  el.innerHTML = h;
+}
+
+// Initial render
+render();
+</script>
+</body>
+</html>
